@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,27 +21,14 @@ import api
 import server
 
 
-def _reply(body: dict, status: int = 200) -> dict:
-    return {
-        "statusCode": status,
-        "headers": {"Content-Type": "application/json", "Cache-Control": "no-store"},
-        "body": json.dumps(body),
-    }
-
-
-def handler(request):
-    try:
-        data = json.loads(getattr(request, "body", "") or "{}")
-    except (ValueError, TypeError):
-        return _reply({"error": "invalid JSON body"}, 400)
-
+def _run(data: dict) -> tuple[dict, int]:
     handle = str(data.get("handle", "")).lstrip("@")
     if not re.fullmatch(r"\w{1,15}", handle):
-        return _reply({"error": "enter a valid X handle"}, 400)
+        return {"error": "enter a valid X handle"}, 400
 
     token = os.environ.get("APIFY_TOKEN")
     if not token:
-        return _reply({"error": "APIFY_TOKEN is not set for this deployment"}, 400)
+        return {"error": "APIFY_TOKEN is not set for this deployment"}, 400
 
     actor = os.environ.get("APIFY_ACTOR", api.KAITOEASYAPI_ACTOR)
     n = max(1, min(server.MAX_BATCH, int(data.get("n", 5))))
@@ -54,7 +42,7 @@ def handler(request):
             if fallback.tweets:
                 corpus = fallback
         if not corpus.tweets:
-            return _reply({"error": "no posts with text were returned for this account"}, 422)
+            return {"error": "no posts with text were returned for this account"}, 422
 
         job = server.Job(handle)
         job.corpus = corpus
@@ -65,7 +53,7 @@ def handler(request):
                 f"Apify returned only {len(rows)} of {server.FETCH_COUNT} requested posts. "
                 "The actor may have found fewer, or hit a plan limit."
             )
-        return _reply({
+        return {
             "tweets": tweets,
             "fetched": len(rows),
             "used": len(corpus.tweets),
@@ -73,6 +61,28 @@ def handler(request):
             "name": corpus.name,
             "verified": corpus.verified,
             "warning": warning,
-        })
+        }, 200
     except (ValueError, OSError) as exc:
-        return _reply({"error": str(exc)}, 502)
+        return {"error": str(exc)}, 502
+
+
+class handler(BaseHTTPRequestHandler):
+    """Vercel's Python entrypoint: a handler class, not a plain function."""
+
+    def do_POST(self):
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            data = json.loads(self.rfile.read(length) or b"{}")
+        except (ValueError, TypeError):
+            data = None
+        body, status = ({"error": "invalid JSON body"}, 400) if data is None else _run(data)
+        payload = json.dumps(body).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def log_message(self, *args):
+        pass
