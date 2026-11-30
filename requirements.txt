@@ -1,0 +1,2 @@
+python-dotenv>=1.0
+markovify>=0.9.4  # optional: app falls back to the built-in engines without it

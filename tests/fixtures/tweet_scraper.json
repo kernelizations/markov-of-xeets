@@ -1,0 +1,132 @@
+[
+  {
+    "type": "tweet",
+    "id": "2127388146002465185",
+    "text": "bad shot hyper windy day",
+    "fullText": "bad shot hyper windy day",
+    "createdAt": "Mon Nov 30 13:03:53 +0000 2026",
+    "lang": "en",
+    "isReply": false,
+    "isRetweet": false,
+    "isQuote": true,
+    "author": {
+      "type": "user",
+      "userName": "ancientgoons",
+      "name": "c \uD83C\uDDE8\uD83C\uDDEE",
+      "isVerified": false,
+      "profilePicture": "https://pbs.twimg.com/profile_images/2127166475811115008/Auh8kfEk_normal.jpg"
+    },
+    "quote": {
+      "type": "tweet",
+      "text": "26 years old btw https://t.co/u62wqUhui9",
+      "author": {
+        "type": "user",
+        "userName": "laine_iwa",
+        "name": "laine",
+        "profilePicture": "https://pbs.twimg.com/profile_images/1849594300637573120/0wpQRSw9_normal.jpg"
+      }
+    }
+  },
+  {
+    "type": "tweet",
+    "id": "2127388036220473743",
+    "text": "RT @Baconbrix: damn even the Golden Gate has started migrating to Rust https://t.co/ye4pCvrPxx",
+    "fullText": "RT @Baconbrix: damn even the Golden Gate has started migrating to Rust https://t.co/ye4pCvrPxx",
+    "createdAt": "Mon Nov 30 13:03:27 +0000 2026",
+    "lang": "en",
+    "isReply": false,
+    "isRetweet": true,
+    "isQuote": false,
+    "author": {
+      "type": "user",
+      "userName": "ancientgoons",
+      "name": "c \uD83C\uDDE8\uD83C\uDDEE",
+      "isVerified": false,
+      "profilePicture": "https://pbs.twimg.com/profile_images/2127166475811115008/Auh8kfEk_normal.jpg"
+    },
+    "retweet": {
+      "type": "tweet",
+      "text": "damn even the Golden Gate has started migrating to Rust https://t.co/ye4pCvrPxx",
+      "author": {
+        "type": "user",
+        "userName": "Baconbrix",
+        "name": "Evan Bacon",
+        "profilePicture": "https://pbs.twimg.com/profile_images/2102652233762709504/LOuSkpLB_normal.jpg"
+      }
+    }
+  },
+  {
+    "type": "tweet",
+    "id": "2127377916938051588",
+    "text": "RT @arsenekuu: wtf is a talking stage u mean bein\u2026",
+    "fullText": "RT @arsenekuu: wtf is a talking stage u mean bein\u2026",
+    "createdAt": "Mon Nov 30 12:23:14 +0000 2026",
+    "lang": "en",
+    "isReply": false,
+    "isRetweet": true,
+    "isQuote": false,
+    "author": {
+      "type": "user",
+      "userName": "ancientgoons",
+      "name": "c \uD83C\uDDE8\uD83C\uDDEE",
+      "isVerified": false,
+      "profilePicture": "https://pbs.twimg.com/profile_images/2127166475811115008/Auh8kfEk_normal.jpg"
+    },
+    "retweet": {
+      "type": "tweet",
+      "text": "wtf is a talking stage u mean being friends",
+      "author": {
+        "type": "user",
+        "userName": "arsenekuu",
+        "name": "akira",
+        "profilePicture": "https://pbs.twimg.com/profile_images/2125364187035475971/0fk8b_e0_normal.jpg"
+      }
+    }
+  },
+  {
+    "type": "tweet",
+    "id": "2127361595273592973",
+    "text": "type of beats i make when im depressed https://t.co/4POa0wALJk",
+    "fullText": "type of beats i make when im depressed https://t.co/4POa0wALJk",
+    "createdAt": "Mon Nov 30 11:18:23 +0000 2026",
+    "lang": "en",
+    "isReply": false,
+    "isRetweet": false,
+    "isQuote": false,
+    "author": {
+      "type": "user",
+      "userName": "ancientgoons",
+      "name": "c \uD83C\uDDE8\uD83C\uDDEE",
+      "isVerified": false,
+      "profilePicture": "https://pbs.twimg.com/profile_images/2127166475811115008/Auh8kfEk_normal.jpg"
+    }
+  },
+  {
+    "type": "tweet",
+    "id": "2127339503711084842",
+    "text": "RT @T_Shelby10: Quand une go te montre de l\u2019int\u00e9r\u00eat si t\u2019es pas attentif elle trace ailleurs.",
+    "fullText": "RT @T_Shelby10: Quand une go te montre de l\u2019int\u00e9r\u00eat si t\u2019es pas attentif elle trace ailleurs.",
+    "createdAt": "Mon Nov 30 09:50:36 +0000 2026",
+    "lang": "fr",
+    "isReply": false,
+    "isRetweet": true,
+    "isQuote": false,
+    "author": {
+      "type": "user",
+      "userName": "ancientgoons",
+      "name": "c \uD83C\uDDE8\uD83C\uDDEE",
+      "isVerified": false,
+      "profilePicture": "https://pbs.twimg.com/profile_images/2127166475811115008/Auh8kfEk_normal.jpg"
+    },
+    "retweet": {
+      "type": "tweet",
+      "text": "Quand une go te montre de l\u2019int\u00e9r\u00eat si t\u2019es pas attentif elle trace ailleurs.",
+      "author": {
+        "type": "user",
+        "userName": "T_Shelby10",
+        "name": "Russ",
+        "profilePicture": "https://pbs.twimg.com/profile_images/20685131823219241792/KyuJpv_9_normal.jpg"
+      }
+    }
+  }
+]

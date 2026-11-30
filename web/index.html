@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>markov-of-xeets</title>
+<link rel="preconnect" href="https://abs.twimg.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sc">
+<header class="hdr">
+<button class="brand" id="home" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><path d="M9 12h6"/></svg> markov-of-xeets</button>
+<div class="stp" id="stp"><i class="on"></i><i></i><i></i><span>01 / 03</span></div>
+</header>
+
+<main class="mn" data-step="1">
+<div class="badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></div>
+<h1>markov-of-xeets</h1>
+<p class="sub">Enter a handle and get new tweets that sound just like them.</p>
+<form class="in2" id="form">
+<div class="pill"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></span><input class="in" id="handle" aria-label="Twitter handle" placeholder="enter ur @" autocomplete="off" required pattern="@?\w{1,15}"><button class="btn" type="submit">fetch <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<p class="err" id="err" role="alert" hidden></p>
+</form>
+</main>
+
+<main class="mn" data-step="2" hidden>
+<div class="badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6 1A3.5 3.5 0 0 1 17 18"/><path d="M12 11v7M9 15l3 3 3-3"/></svg></div>
+<h2>fetching tweets</h2>
+<div class="who"><div class="av sm" id="av2" aria-hidden="true"><img alt=""><span></span></div><p class="sub" id="who"></p></div>
+<div class="num"><span id="got">0</span><small>/<span id="total">300</span></small></div>
+<div class="bar"><i id="fill" style="width:0"></i></div>
+<button class="btn s" id="stop" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> stop</button>
+</main>
+
+<main class="mn" data-step="3" hidden>
+<h2>your tweets</h2>
+<p class="cap" id="cap"></p>
+<p class="cap warn" id="warn" role="status" hidden></p>
+<label class="rng" for="temp"><span>creativity</span><input type="range" id="temp" min="0.6" max="1.2" step="0.05" value="0.85" aria-label="Creativity"><output id="tempv">0.85</output></label>
+<div class="rng"><span id="countlbl">per batch</span><div class="seg" id="count" role="group" aria-labelledby="countlbl"><button type="button" data-n="5" class="on" aria-pressed="true">5</button><button type="button" data-n="10" aria-pressed="false">10</button><button type="button" data-n="15" aria-pressed="false">15</button><button type="button" data-n="20" aria-pressed="false">20</button></div></div>
+<p class="err" id="gerr" role="alert" hidden></p>
+<div class="in2" id="list"></div>
+<button class="btn" id="more" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg> generate more</button>
+<p class="hint">click a card to expand · the share icon copies it as an image</p>
+</main>
+
+<footer class="ft"><span>made with love by <a class="by" href="https://x.com/ancientgoons" target="_blank" rel="noopener noreferrer">@ancientgoons</a></span><span>·</span><span>Not affiliated with X</span><a href="#" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a><a href="https://x.com/ancientgoons" target="_blank" rel="noopener noreferrer" aria-label="@ancientgoons on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg></a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div class="zov" id="zov" hidden>
+<div class="zd" id="zd" role="dialog" aria-modal="true" aria-label="Tweet preview">
+<button class="zclose" id="zclose" type="button" aria-label="Close preview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<div class="zbox" id="zbox"></div>
+<p class="zhint">esc to close · the share icon copies this tweet as an image</p>
+</div>
+</div>
+
+<template id="tw"><article class="tw"><div class="av" aria-hidden="true"><img alt=""><span></span></div><div class="bd"><div class="hd"><span class="nm"></span><span class="vf"></span><span class="hn"></span><span class="dt"></span><span class="mo" aria-hidden="true"></span></div><p class="tx"></p><div class="ac"><div class="ag rf" aria-hidden="true"></div><div class="ag end"></div></div></div></article></template>
+<script src="app.js"></script>
+</body>
+</html>

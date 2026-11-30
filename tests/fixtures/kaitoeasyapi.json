@@ -1,0 +1,87 @@
+[
+  {
+    "type": "tweet",
+    "id": "2127409533483917819",
+    "text": "@Twizzler2ndAcc @geekedgoob @LegacyAnt_ unc got exposed again",
+    "createdAt": "Mon Nov 30 14:28:52 +0000 2026",
+    "lang": "en",
+    "isReply": true,
+    "displayTextRange": [40, 61],
+    "author": {
+      "type": "user",
+      "userName": "ancientgoons",
+      "name": "c \uD83C\uDDE8\uD83C\uDDEE",
+      "profilePicture": "https://pbs.twimg.com/profile_images/2127166475811115008/Auh8kfEk_normal.jpg"
+    }
+  },
+  {
+    "type": "tweet",
+    "id": "2127388036220473743",
+    "text": "RT @Baconbrix: damn even the Golden Gate has started migrating to Rust https://t.co/ye4pCvrPxx",
+    "createdAt": "Mon Nov 30 13:03:27 +0000 2026",
+    "lang": "en",
+    "isRetweet": true,
+    "author": {
+      "type": "user",
+      "userName": "ancientgoons",
+      "name": "c \uD83C\uDDE8\uD83C\uDDEE",
+      "profilePicture": "https://pbs.twimg.com/profile_images/2127166475811115008/Auh8kfEk_normal.jpg"
+    },
+    "retweeted_tweet": {
+      "type": "tweet",
+      "text": "damn even the Golden Gate has started migrating to Rust https://t.co/ye4pCvrPxx",
+      "author": {"userName": "Baconbrix", "name": "Evan Bacon"}
+    }
+  },
+  {
+    "type": "tweet",
+    "id": "2127323996953649637",
+    "text": "seeing this is like seeing how your favorite childhood cartoon was made",
+    "createdAt": "Mon Nov 30 08:48:59 +0000 2026",
+    "lang": "en",
+    "isQuote": true,
+    "author": {
+      "type": "user",
+      "userName": "ancientgoons",
+      "name": "c \uD83C\uDDE8\uD83C\uDDEE",
+      "profilePicture": "https://pbs.twimg.com/profile_images/2127166475811115008/Auh8kfEk_normal.jpg"
+    },
+    "quoted_tweet": {
+      "type": "tweet",
+      "text": "someone else's words https://t.co/xyz",
+      "author": {"userName": "someone", "name": "Someone"}
+    }
+  },
+  {
+    "type": "tweet",
+    "id": "2127210811877957744",
+    "text": "bandlab mixing",
+    "createdAt": "Mon Nov 30 01:19:13 +0000 2026",
+    "lang": "en",
+    "author": {
+      "type": "user",
+      "userName": "ancientgoons",
+      "name": "c \uD83C\uDDE8\uD83C\uDDEE",
+      "profilePicture": "https://pbs.twimg.com/profile_images/2127166475811115008/Auh8kfEk_normal.jpg"
+    }
+  },
+  {
+    "type": "tweet",
+    "id": "2127214046692725021",
+    "text": "RT @ShinyKing_: le genre de vid\u00e9o impossible \u00e0 skip MDRRRR",
+    "createdAt": "Mon Nov 30 01:32:05 +0000 2026",
+    "lang": "fr",
+    "isRetweet": true,
+    "author": {
+      "type": "user",
+      "userName": "ancientgoons",
+      "name": "c \uD83C\uDDE8\uD83C\uDDEE",
+      "profilePicture": "https://pbs.twimg.com/profile_images/2127166475811115008/Auh8kfEk_normal.jpg"
+    },
+    "retweeted_tweet": {
+      "type": "tweet",
+      "text": "le genre de vid\u00e9o impossible \u00e0 skip MDRRRR",
+      "author": {"userName": "ShinyKing_", "name": "Shiny King"}
+    }
+  }
+]

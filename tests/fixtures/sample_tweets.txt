@@ -1,0 +1,57 @@
+hot take: most startup advice is just survivorship bias with better typography
+the best code is the code you delete, and the best meeting is the one you cancel
+nobody tells you that shipping is 10 percent building and 90 percent deciding what not to build
+we spent 6 months on a feature nobody used and 2 days on the one that paid the bills
+your landing page is not a design problem, it is a clarity problem
+i keep seeing founders optimizing the funnel before they have a funnel
+if your roadmap is 40 items long it is not a roadmap, it is a wishlist
+the fastest way to learn is to build the thing badly and show it to someone
+stop asking for feedback on the idea and ask for feedback on the demo
+the market does not care about your architecture and neither does your customer
+everyone wants a growth hack until they see the retention curve
+the best onboarding is the one that gets you to the aha moment in 30 seconds
+we do not have a hiring problem, we have a clarity problem
+you cannot fix a culture problem with a process document
+the hardest part of product is saying no to good ideas
+ship the ugly version and learn, the polished version teaches you nothing
+your competitor is not the enemy, your own roadmap is
+most dashboards are just anxiety with a color scheme
+the metric that matters is the one you would bet your salary on
+if you cannot explain it in one sentence you do not understand it yet
+we replaced our standup with a document and nobody missed the standup
+the best feature is the one you did not build and nobody noticed
+pricing is a product decision, not a finance decision
+people do not buy software, they buy a version of themselves that is more competent
+the demo is the product and the deck is the apology
+you learn more from 10 user calls than from 100 analytics events
+the aha moment is not a moment, it is a series of small reliefs
+we shipped a feature that was technically correct and emotionally wrong
+the roadmap is a hypothesis, the release is the experiment
+every dead project has a beautiful architecture and no users
+the easiest way to grow is to make the first 60 seconds feel magical
+your users do not read the docs, they read the error message
+the best bug report is a video of someone being confused
+we optimized the build time and shipped the same broken product faster
+the worst feedback is the feedback you asked for and ignored
+a feature is not done when it works, it is done when it is obvious
+design is not decoration, it is the removal of doubt
+the fastest onboarding is the one your competitor cannot copy
+you do not have a churn problem, you have a value problem
+the best growth loop is a product people tell their friends about
+we spent a year building the platform and a week building the wedge
+the first version should embarrass you, the second should surprise you
+nobody wants to watch a 30 minute demo of a 30 second value
+the best marketing is a product that works on the first try
+your retention curve is the only honest reviewer you will ever have
+the roadmap meeting is where good ideas go to die politely
+we measured everything except whether people were happy
+the best pricing page is the one that answers one question at a time
+stop building for the user you wish you had
+the hardest bug is the one you fixed by accident and cannot reproduce
+shipping is a habit, not an event, and habits beat plans
+the best founders are embarrassed by their early work and proud of their process
+you cannot A/B test your way out of a boring idea
+the one metric that matters is whether they come back tomorrow
+we built a beautiful empty state and called it a product
+the best onboarding is the one your competitor cannot copy
+we do not have a clarity problem, we have a retention problem
