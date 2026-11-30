@@ -76,7 +76,11 @@ button{cursor:pointer}
 .brand{background:none;border:0;color:inherit;padding:0}
 .pill:focus-within{border-color:rgba(255,255,255,.35)}
 .bar i{transition:width .6s ease}
-.btn:disabled{opacity:.5;cursor:default}
+.btn:disabled,.seg button:disabled,.in:disabled{opacity:.5;cursor:not-allowed}
+.rng.busy{opacity:.5}
+.spin{display:inline-block;width:14px;height:14px;flex:none;border:2px solid rgba(0,0,0,.22);border-top-color:currentColor;border-radius:50%;animation:spin .7s linear infinite}
+.btn.s .spin{border-color:rgba(255,255,255,.25);border-top-color:currentColor}
+@keyframes spin{to{transform:rotate(360deg)}}
 .err{margin:0;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);font-size:14px}
 @media (max-width:640px){
 h1{font-size:36px}h2{font-size:28px}.hdr{padding:18px 20px}.ft{padding:16px 20px 24px;gap:10px;text-align:center}
@@ -164,7 +168,7 @@ html.zoom-lock{overflow:hidden}
 }
 
 @media (prefers-reduced-motion:reduce){
-.mn.in>*,.tw,.cp.ok,.bar i{animation:none!important}
+.mn.in>*,.tw,.cp.ok,.bar i,.spin{animation:none!important}
 .btn,.brand,.stp i,.pill,.tw,.av img,.a,.a svg,.seg button,.toast,.zov,.zclose,.zhint,.zw{transition:none!important}
 .tw:hover{transform:none}
 .a:hover svg{transform:none}

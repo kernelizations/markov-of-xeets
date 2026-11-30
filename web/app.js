@@ -2,7 +2,7 @@
 const $ = (sel) => document.querySelector(sel);
 const FONT = "Chirp, -apple-system, 'Helvetica Neue', sans-serif";
 const SVG_NS = "http://www.w3.org/2000/svg";
-const state = { job: null, quick: false, handle: "", temp: 0.85, count: 5, used: 0, avatar: null, name: null, verified: false, serial: 0, timer: null, texts: new Set() };
+const state = { job: null, quick: false, busy: false, handle: "", temp: 0.85, count: 5, used: 0, avatar: null, name: null, verified: false, serial: 0, timer: null, texts: new Set() };
 
 // X's icons, filled, so the action row reads as a real post.
 const ICONS = {
@@ -182,6 +182,25 @@ function showBatch(tweets, reset = false) {
   }
 }
 
+// One busy flag for every control that can trigger work, so a double-click or a
+// slider change during a request cannot start a second one.
+const fetchButton = $("#form button[type=submit]");
+const fetchHTML = fetchButton.innerHTML;
+const moreButton = $("#more");
+const moreHTML = moreButton.innerHTML;
+
+function setBusy(on, label = "working") {
+  fetchButton.disabled = on;
+  $("#handle").disabled = on;
+  $("#temp").disabled = on;
+  $("#more").disabled = on;
+  for (const option of $("#count").querySelectorAll("button")) option.disabled = on;
+  $("#list").setAttribute("aria-busy", String(on));
+  document.querySelectorAll(".rng").forEach((row) => row.classList.toggle("busy", on));
+  fetchButton.innerHTML = on ? `<span class="spin" aria-hidden="true"></span> ${label}` : fetchHTML;
+  moreButton.innerHTML = on ? `<span class="spin" aria-hidden="true"></span> working` : moreHTML;
+}
+
 function show(step) {
   document.querySelectorAll("main").forEach((m) => (m.hidden = +m.dataset.step !== step));
   document.querySelectorAll("#stp i").forEach((d, i) => d.classList.toggle("on", i === step - 1));
@@ -194,6 +213,8 @@ function show(step) {
 
 function fail(message) {
   clearTimeout(state.timer);
+  state.busy = false;
+  setBusy(false);
   $("#err").textContent = message;
   $("#err").hidden = false;
   show(1);
@@ -202,6 +223,9 @@ function fail(message) {
 // --- step 1: start fetching ------------------------------------------------
 $("#form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (state.busy) return;
+  state.busy = true;
+  setBusy(true, "fetching");
   const handle = $("#handle").value.trim().replace(/^@/, "");
   $("#err").hidden = true;
   $("#warn").hidden = true;
@@ -223,6 +247,8 @@ $("#form").addEventListener("submit", async (event) => {
       }
       showBatch(quick.tweets, true);
       show(3);
+      state.busy = false;
+      setBusy(false);
       return;
     }
     const { job } = await call("fetch", { handle });
@@ -258,6 +284,10 @@ function poll() {
         state.name = s.name;
         state.verified = !!s.verified;
         show(3);
+        // The submit handler's busy flag is still set from the fetch; release it
+        // so the automatic batch can take over the loading state.
+        state.busy = false;
+        setBusy(false);
         return generate(true);
       }
       state.timer = setTimeout(poll, 800);
@@ -273,8 +303,9 @@ $("#home").addEventListener("click", () => {
 
 // --- step 3: generate and copy ---------------------------------------------
 async function generate(reset = false) {
-  const button = $("#more");
-  button.disabled = true;
+  if (state.busy) return;
+  state.busy = true;
+  setBusy(true, "generating");
   $("#gerr").hidden = true;
   try {
     if (state.quick) {
@@ -295,7 +326,8 @@ async function generate(reset = false) {
     $("#gerr").hidden = false;
     toast(err.message);
   } finally {
-    button.disabled = false;
+    state.busy = false;
+    setBusy(false);
   }
 }
 
@@ -594,7 +626,7 @@ temp.addEventListener("input", () => {
   $("#tempv").textContent = state.temp.toFixed(2);
 });
 temp.addEventListener("change", () => {
-  if (state.job && $("#list").children.length) generate(true);
+  if ((state.job || state.quick) && $("#list").children.length) generate(true);
 });
 
 $("#count").addEventListener("click", (event) => {
@@ -606,7 +638,7 @@ $("#count").addEventListener("click", (event) => {
     option.classList.toggle("on", on);
     option.setAttribute("aria-pressed", String(on));
   }
-  if (state.job && $("#list").children.length) generate(true);
+  if ((state.job || state.quick) && $("#list").children.length) generate(true);
 });
 
 show(1);
